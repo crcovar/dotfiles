@@ -37,6 +37,10 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 -- Plugin setup
 
+require("mini.git").setup()
+require("mini.diff").setup()
+vim.keymap.set("n", "<leader>df", MiniDiff.toggle_overlay, { noremap = true, silent = true })
+
 require("mini.icons").setup()
 require("mini.statusline").setup()
 -- Extra attention for certain comments
@@ -60,16 +64,11 @@ vim.keymap.set("n", "<leader>fg", MiniPick.builtin.grep_live, { noremap = true, 
 vim.keymap.set("n", "<leader>fh", MiniPick.builtin.help, { noremap = true, silent = true })
 
 require("mason").setup()
-
-require("mini.git").setup()
-require("mini.diff").setup()
-vim.keymap.set("n", "<leader>df", MiniDiff.toggle_overlay, { noremap = true, silent = true })
-
 require("mini.surround").setup()
 
 vim.schedule(function()
   require("obsidian").setup({
-    legacy_commands = false, -- TODO: - Remove in next major release
+    legacy_commands = false, -- TODO: - Remove in next major release 4.0.0
     note = { template = nil },
     note_id_func = function(title)
       return "0 Inbox/" .. title
@@ -85,3 +84,12 @@ end)
 
 vim.keymap.set("n", "<leader>on", "<cmd>Obsidian new<CR>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader>fo", "<cmd>Obsidian quick_switch<CR>", { noremap = true, silent = true })
+
+-- truncate branch name in statusline
+vim.api.nvim_create_autocmd("User", {
+  pattern = "MiniGitUpdated",
+  callback = function(data)
+    local summary = vim.b[data.buf].minigit_summary
+    vim.b[data.buf].minigit_summary_string = string.sub(summary.head_name or "", 1, 6)
+  end,
+})
