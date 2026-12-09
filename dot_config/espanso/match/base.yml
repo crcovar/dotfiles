@@ -1,0 +1,29 @@
+# espanso match file
+
+# For a complete introduction, visit the official docs at: https://espanso.org/docs/
+
+# You can use this file to define the base matches (aka snippets)
+# that will be available in every application when using espanso.
+
+# Matches are substitution rules: when you type the "trigger" string
+# it gets replaced by the "replace" string.
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/espanso/espanso/dev/schemas/match.schema.json
+
+global_vars:
+  - name: clipboard
+    type: clipboard
+
+matches:
+  # FlexGen
+  # Request a PR merge
+  - trigger: ",,merge"
+    replace: "@$|$ @Michael Keyes [this PR]({{clipboard}}) is ready to merge."
+
+  # Prompts
+  - trigger: ",,pl"
+    replace: "Plan up front."
+  - trigger: ",,u"
+    replace: "Show me that you understand."
+  - trigger: ",,help"
+    replace: "$|$ It reads correct to me, but is not working. I don't want you to fix it and I don't want you to give me code snippets to fix it. I merely want you to examine it, tell me why its not working and point me in the right direction."
