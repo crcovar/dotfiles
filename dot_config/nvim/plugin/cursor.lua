@@ -1,25 +1,41 @@
--- vim.api.nvim_create_autocmd("CursorMoved", {
---   callback = function()
---     local insp = vim.inspect_pos()
---     local hl_groups = vim.api.nvim_get_hl(0, { link = false })
---
---     for key, val in pairs(hl_groups) do
---       local has_treesitter = false
---       local has_semantic = vim.tbl_contains(insp.semantic_tokens, function(v)
---         return key == v.opts.hl_group or key == v.opts.hl_group_link
---       end, { predicate = true })
---
---       if not has_semantic then
---         has_treesitter = vim.tbl_contains(insp.treesitter, function(v)
---           return key == v.hl_group or key == v.hl_group_link
---         end, { predicate = true })
---       end
---
---       if has_semantic == true or has_treesitter == true then
---         local v = vim.tbl_extend("force", val, { reverse = not val.reverse })
---         vim.api.nvim_set_hl(0, "Cursor", v)
---         return
---       end
---     end
---   end,
--- })
+function changeCursorColor()
+  local insp = vim.inspect_pos()
+
+  local tokens = {}
+  for _, v in ipairs(insp.extmarks) do
+    table.insert(tokens, v.opts)
+  end
+  for _, v in ipairs(insp.semantic_tokens) do
+    table.insert(tokens, v.opts)
+  end
+  for i, v in ipairs(insp.treesitter) do
+    v.index = i
+    if v.priority == nil then
+      v.priority = vim.hl.priorities.treesitter
+    end
+    table.insert(tokens, v)
+  end
+
+  table.sort(tokens, function(a, b)
+    if a.priority == b.priority and a.index and b.index then
+      return a.index > b.index
+    end
+    return a.priority > b.priority
+  end)
+
+  local hi = {}
+  for _, t in ipairs(tokens) do
+    hi = vim.api.nvim_get_hl(0, { create = false, name = t.hl_group_link })
+    if hi.fg ~= nil then
+      vim.api.nvim_set_hl(0, "Cursor", { bg = hi.fg, fg = hi.bg })
+      break
+    end
+  end
+  if hi.fg == nil then
+    vim.api.nvim_set_hl(0, "Cursor", {})
+  end
+end
+
+vim.api.nvim_create_autocmd({ "CursorMoved", "LspTokenUpdate", "TextChanged", "BufEnter", "WinEnter", "ColorScheme" }, {
+  callback = changeCursorColor,
+})
