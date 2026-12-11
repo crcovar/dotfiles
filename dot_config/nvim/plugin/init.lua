@@ -14,6 +14,9 @@ vim.pack.add({
   "https://github.com/williamboman/mason.nvim",
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/obsidian-nvim/obsidian.nvim",
+  "https://github.com/monkoose/parsley",
+  "https://github.com/monkoose/nvlime",
+  "https://github.com/julienvincent/nvim-paredit",
 })
 
 vim.api.nvim_create_autocmd("PackChanged", {
@@ -30,7 +33,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
         vim.cmd.packadd("vim-dirtytalk")
       end
       vim.cmd("DirtyTalkUpdate")
-      vim.opt.spelllang = { "en_us", "programming" }
     end
   end,
 })
@@ -40,6 +42,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 require("mini.git").setup()
 require("mini.diff").setup()
 vim.keymap.set("n", "<leader>df", MiniDiff.toggle_overlay, { noremap = true, silent = true })
+vim.opt.spelllang = { "en_us", "programming" }
 
 require("mini.icons").setup()
 require("mini.statusline").setup()
@@ -75,7 +78,7 @@ vim.schedule(function()
     end,
     workspaces = {
       {
-        name = "notes",
+        name = "personal",
         path = "~/obsidian/notes",
       },
     },
@@ -93,3 +96,4 @@ vim.api.nvim_create_autocmd("User", {
     vim.b[data.buf].minigit_summary_string = string.sub(summary.head_name or "", 1, 6)
   end,
 })
+require("nvim-paredit").setup()

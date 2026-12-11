@@ -64,14 +64,15 @@ local treesitter = {
   ["@string.special"] = { fg = palette.yellow },
   ["@string.special.path"] = { fg = palette.blue, underline = true },
   ["@type.definition"] = { fg = palette.bright.blue },
+  ["@punctuation"] = { fg = palette.white },
 }
 local lsp = {
   ["@lsp.type.function"] = {},
   ["@lsp.type.method"] = {},
   ["@lsp.typemod.class.declaration"] = { fg = palette.blue },
-  ["@lsp.typemod.function.declaration"] = { fg = palette.bright.blue },
-  ["@lsp.typemod.parameter.declaration"] = { fg = palette.bright.cyan },
-  ["@lsp.typemod.variable.declaration"] = { fg = palette.bright.cyan },
+  ["@lsp.typemod.function.declaration"] = { fg = palette.blue },
+  ["@lsp.typemod.parameter.declaration"] = { fg = palette.bright.blue },
+  ["@lsp.typemod.variable.declaration"] = { fg = palette.bright.blue },
   ["@lsp.typemod.comment.documentation"] = { fg = palette.bright.yellow, dim = true },
 }
 local diagnostics = {

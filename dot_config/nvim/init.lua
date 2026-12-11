@@ -13,7 +13,7 @@ vim.o.clipboard = "unnamedplus"
 vim.o.wrap = false
 
 -- Completion
-vim.o.complete = ".,w,b,u,o"
+-- vim.o.complete = ".,w,b,u,o"
 vim.o.completeopt = "fuzzy,menuone,noinsert,popup"
 vim.o.autocomplete = true
 
@@ -35,6 +35,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
       local win = vim.api.nvim_get_current_win()
       vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
     end
+    -- LSP completion
+    vim.lsp.completion.enable(true, ev.data.client_id, ev.buf, {
+      autotrigger = true,
+      convert = function(item)
+        return { abbr = item.label:gsub("%b()", "") }
+      end,
+    })
   end,
 })
 vim.api.nvim_create_autocmd("InsertEnter", {
